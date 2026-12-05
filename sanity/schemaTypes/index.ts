@@ -6,6 +6,7 @@ import { sermonType } from './sermonType';
 import { bulletinType } from './bulletinType';
 import { announcementType } from './announcementType';
 import { upcomingEventType } from './upcomingEventType';
+import { eventRegistrationType } from './eventRegistrationType';
 import { teamMemberType } from './teamMemberType';
 import { retreatType } from './retreatType';
 import { pastorType } from './pastorType';
@@ -23,6 +24,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     bulletinType,
     announcementType,
     upcomingEventType,
+    eventRegistrationType,
     teamMemberType,
     retreatType,
     pastorType,

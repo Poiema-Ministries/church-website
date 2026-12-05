@@ -2,6 +2,8 @@
 
 import type { StructureResolver } from 'sanity/structure';
 
+import { EventRegistrationsView } from './components/eventRegistrationsView';
+
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -79,6 +81,31 @@ export const structure: StructureResolver = (S) =>
             .title('Retreat'),
         ),
       S.divider(),
+      S.listItem()
+        .title('Upcoming Events')
+        .id('upcomingEvent')
+        .child(
+          S.documentTypeList('upcomingEvent')
+            .title('Upcoming Events')
+            .defaultOrdering([{ field: 'order', direction: 'asc' }])
+            .child((documentId) =>
+              S.document()
+                .documentId(documentId)
+                .schemaType('upcomingEvent')
+                .views([
+                  S.view.form().title('Event'),
+                  S.view.component(EventRegistrationsView).title('Signups'),
+                ]),
+            ),
+        ),
+      S.listItem()
+        .title('Event Signups')
+        .id('eventRegistration')
+        .child(
+          S.documentTypeList('eventRegistration')
+            .title('Event Signups')
+            .defaultOrdering([{ field: 'submittedAt', direction: 'desc' }]),
+        ),
       ...S.documentTypeListItems().filter(
         (listItem) =>
           listItem.getId() !== 'retreat' &&
@@ -87,6 +114,8 @@ export const structure: StructureResolver = (S) =>
           listItem.getId() !== 'bibleStudy' &&
           listItem.getId() !== 'service' &&
           listItem.getId() !== 'servicesPage' &&
-          listItem.getId() !== 'offeringPage',
+          listItem.getId() !== 'offeringPage' &&
+          listItem.getId() !== 'upcomingEvent' &&
+          listItem.getId() !== 'eventRegistration',
       ),
     ]);
