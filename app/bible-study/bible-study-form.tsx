@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { type FieldValues, useForm } from 'react-hook-form';
 
 import AlertModal from '../common/components/alert-modal/alert-modal';
@@ -106,7 +106,9 @@ export default function BibleStudyForm() {
         description:
           'Our Bible study is hybrid. Join us in person at 45-60 211th St, Bayside, NY 11361, or online. Leave your name and email, and tell us how you plan to attend. We will email the study details to everyone who signs up, and you can opt out of those emails at any time.',
       }}
-      onFormSubmit={handleSubmit(onFormSubmit)}
+      onFormSubmit={(event?: FormEvent<HTMLFormElement>) => {
+        void handleSubmit(onFormSubmit)(event);
+      }}
     >
       <div
         className='absolute -left-[9999px] w-px h-px overflow-hidden'

@@ -48,7 +48,10 @@ export default function SermonsClient() {
   };
 
   useEffect(() => {
-    loadSermons();
+    const timeout = window.setTimeout(() => {
+      void loadSermons();
+    }, 0);
+    return () => window.clearTimeout(timeout);
   }, []);
 
   const handleNextPage = () => {

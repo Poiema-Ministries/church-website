@@ -26,6 +26,16 @@ export default function EventGallery({ slug }: EventGalleryProps) {
   const [totalCount, setTotalCount] = useState<number | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [gallerySlug, setGallerySlug] = useState(slug);
+  if (slug !== gallerySlug) {
+    setGallerySlug(slug);
+    setImages([]);
+    setLoading(true);
+    setHasMore(true);
+    setNextCursor(null);
+    setTotalCount(null);
+  }
+
   const observerTarget = useRef<HTMLDivElement>(null);
 
   const fetchedCursorsRef = useRef<Set<string>>(new Set());
@@ -145,14 +155,13 @@ export default function EventGallery({ slug }: EventGalleryProps) {
     fetchedCursorsRef.current = new Set();
     requestLockRef.current = false;
     nextCursorRef.current = null;
-    setImages([]);
-    setNextCursor(null);
-    setHasMore(true);
-    setTotalCount(null);
 
-    void loadImages();
+    const timeout = window.setTimeout(() => {
+      void loadImages();
+    }, 0);
 
     return () => {
+      window.clearTimeout(timeout);
       generationRef.current += 1;
       abortRef.current?.abort();
     };
