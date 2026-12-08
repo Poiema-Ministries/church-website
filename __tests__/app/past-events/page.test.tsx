@@ -38,6 +38,7 @@ describe('Past Events Page', () => {
         width: 800,
         height: 600,
         format: 'jpg',
+        resource_type: 'image',
         context: {
           caption: '2025_july_bbq',
           alt: 'July BBQ event on July 15, 2025',
@@ -49,6 +50,7 @@ describe('Past Events Page', () => {
         width: 800,
         height: 600,
         format: 'jpg',
+        resource_type: 'image',
         context: {
           caption: '2024_winter_retreat',
           alt: 'Winter Retreat on December 20, 2024',
@@ -90,6 +92,7 @@ describe('Past Events Page', () => {
         width: 800,
         height: 600,
         format: 'jpg',
+        resource_type: 'image',
         context: {
           caption: '2025_july_bbq',
           alt: 'July BBQ event on July 15, 2025',
