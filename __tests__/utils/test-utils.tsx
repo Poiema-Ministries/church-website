@@ -10,7 +10,7 @@ jest.mock('next/font/google', () => ({
     ({
       className: 'font-kaisei-decol',
       variable: '--font-kaisei-decol',
-      style: {},
+      style: { fontFamily: 'Kaisei Decol' },
     }) as NextFont,
 }));
 

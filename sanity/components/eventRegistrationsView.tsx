@@ -30,7 +30,9 @@ export const EventRegistrationsView: UserViewComponent = ({
 }) => {
   const client = useClient({ apiVersion });
   const clientRef = useRef(client);
-  clientRef.current = client;
+  useEffect(() => {
+    clientRef.current = client;
+  }, [client]);
   const eventId = publishedDocumentId(documentId);
   const [registrations, setRegistrations] = useState<StoredRegistration[]>([]);
   const [loading, setLoading] = useState(true);
