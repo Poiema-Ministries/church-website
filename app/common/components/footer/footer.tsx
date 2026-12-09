@@ -153,7 +153,7 @@ export default function Footer({
         </div>
         <div className='flex justify-center md:justify-start'>
           <span className='font-bold text-xs sm:text-sm md:text-base text-center md:text-left'>
-            Address: Address: 45-60 211th St Bayside, NY 11361
+            Address: 45-60 211th St Bayside, NY 11361
           </span>
         </div>
         <div className='flex items-center gap-2'>
