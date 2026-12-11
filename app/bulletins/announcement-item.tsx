@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Announcement } from '../common/types/models';
 import { urlFor } from '../../sanity/lib/image';
+import LinkedText from './linked-text';
 
 interface AnnouncementItemProps {
   announcement: Announcement;
@@ -27,7 +28,7 @@ export default function AnnouncementItem({
         {displayNumber}. {announcement.title}
       </span>
       <span className='font-medium whitespace-pre-line text-center mt-1'>
-        {announcement.description}
+        <LinkedText text={announcement.description} />
       </span>
       {hasImage && imageUrl && (
         <div className='mt-2 flex justify-center'>

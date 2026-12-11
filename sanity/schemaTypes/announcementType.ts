@@ -16,7 +16,8 @@ export const announcementType = defineType({
       name: 'description',
       title: 'Description',
       type: 'text',
-      description: 'The description of the announcement',
+      description:
+        'The description of the announcement. A web address (https://, http://, www., or poiemaministries.org/…) is shown as a link. Links to poiemaministries.org and poiemaministries.com stay on this site. Other text stays plain text.',
       validation: (rule) => rule.required(),
     }),
     defineField({
