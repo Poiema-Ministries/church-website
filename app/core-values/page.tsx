@@ -2,8 +2,10 @@
 
 import type { Metadata } from 'next';
 import { CoreValue } from '../common/types/models';
-import { client } from '../../sanity/lib/client';
-import { coreValuesQuery } from '../../sanity/lib/queries';
+import { fetchCoreValues } from '../../sanity/lib/fetch';
+
+export const revalidate = 0;
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Core Values',
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CoreValues() {
-  const coreValues: CoreValue[] = await client.fetch(coreValuesQuery);
+  const coreValues: CoreValue[] = await fetchCoreValues();
 
   const renderCoreValues = () => {
     return coreValues.map(
