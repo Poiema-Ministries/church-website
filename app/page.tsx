@@ -1,9 +1,10 @@
 // Copyright 2025 Poiema Ministries. All Rights Reserved.
 
 import type { Metadata } from 'next';
-import { CoreValue, HomePage } from './common/types/models';
+import { HomePage } from './common/types/models';
 import { client } from '../sanity/lib/client';
-import { coreValuesQuery, homePageQuery } from '../sanity/lib/queries';
+import { homePageQuery } from '../sanity/lib/queries';
+import { fetchCoreValues } from '../sanity/lib/fetch';
 import { urlFor } from '../sanity/lib/image';
 import { SANITY_TAGS } from '../sanity/lib/cache';
 import HomeClient from './home-client';
@@ -39,12 +40,12 @@ export default async function Home() {
   const fetchOptions = {
     next: {
       revalidate: 0,
-      tags: [SANITY_TAGS.homePage, SANITY_TAGS.coreValue, SANITY_TAGS.all],
+      tags: [SANITY_TAGS.homePage, SANITY_TAGS.all],
     },
   };
 
   const [coreValues, homePage] = await Promise.all([
-    sanity.fetch<CoreValue[]>(coreValuesQuery, {}, fetchOptions),
+    fetchCoreValues(),
     sanity.fetch<HomePage | null>(homePageQuery, {}, fetchOptions),
   ]);
 

@@ -13,11 +13,14 @@ jest.mock('next-sanity', () => ({
 }));
 
 // Mock the Sanity client
-jest.mock('@/sanity/lib/client', () => ({
-  client: {
+jest.mock('@/sanity/lib/client', () => {
+  const mockClient = {
     fetch: jest.fn(),
-  },
-}));
+    withConfig: jest.fn(),
+  };
+  mockClient.withConfig.mockReturnValue(mockClient);
+  return { client: mockClient };
+});
 
 const mockClient = client as unknown as {
   fetch: jest.MockedFunction<(...args: unknown[]) => Promise<unknown>>;
