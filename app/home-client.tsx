@@ -127,12 +127,13 @@ export default function HomeClient({
               {GALLERY_IMAGES.map((imageSrc, idx) => (
                 <div
                   key={`gallery-2-${idx}`}
+                  aria-hidden='true'
                   className='relative flex-shrink-0 w-[calc(100vw-2rem)] sm:w-[calc((100vw-6rem)/3)] md:w-[calc((100vw-8rem)/3)] lg:w-[calc((100vw-12rem)/3)]'
                 >
                   <div className='relative w-full h-64 sm:h-auto sm:aspect-square md:h-96 overflow-hidden'>
                     <Image
                       src={imageSrc}
-                      alt={`Poiema Ministries Gallery ${idx + 1}`}
+                      alt=''
                       fill
                       className='object-cover'
                       loading='lazy'
@@ -150,16 +151,16 @@ export default function HomeClient({
       {/* Core Values Section */}
       <div className='flex flex-col w-full bg-background'>
         <div className='flex flex-col lg:flex-row gap-8 md:gap-12 lg:gap-16 xl:gap-20 pt-4 sm:pt-6 md:pt-8 lg:pt-12 pb-4 sm:pb-6 md:pb-8 lg:pb-10 px-8 sm:px-12 md:px-16 lg:px-20'>
-          <div className='flex flex-col lg:w-[40%] gap-8 items-center md:items-center lg:items-start'>
-            <div className='flex flex-col w-fit'>
+          <div className='flex flex-col lg:w-[40%] min-w-0 gap-8 items-center md:items-center lg:items-start'>
+            <div className='flex flex-col w-fit max-w-full'>
               <div className='flex flex-col text-center md:text-center lg:text-left'>
-                <h2 className='text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold text-primary-black leading-tight underline underline-offset-4'>
+                <h2 className='text-5xl sm:text-6xl md:text-7xl lg:text-[clamp(3.75rem,8vw,8rem)] font-bold text-primary-black leading-tight underline underline-offset-4'>
                   OUR
                 </h2>
-                <h2 className='text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold text-primary-black leading-tight underline  underline-offset-4'>
+                <h2 className='text-5xl sm:text-6xl md:text-7xl lg:text-[clamp(3.75rem,8vw,8rem)] font-bold text-primary-black leading-tight underline  underline-offset-4'>
                   CORE
                 </h2>
-                <h2 className='text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold text-primary-black leading-tight underline  underline-offset-4'>
+                <h2 className='text-5xl sm:text-6xl md:text-7xl lg:text-[clamp(3.75rem,8vw,8rem)] font-bold text-primary-black leading-tight underline  underline-offset-4'>
                   VALUES
                 </h2>
               </div>

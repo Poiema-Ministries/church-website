@@ -1,7 +1,7 @@
 // Copyright 2025 Poiema Ministries. All Rights Reserved.
 
 import { render, screen } from '@testing-library/react';
-import Home from '@/app/page';
+import Home, { metadata } from '@/app/page';
 import { client } from '@/sanity/lib/client';
 
 // Mock next-sanity
@@ -66,6 +66,12 @@ function mockHomeFetches(coreValues: unknown, homePage: unknown = null) {
 }
 
 describe('Home Page', () => {
+  it('uses a full site title instead of just "Home"', () => {
+    expect(metadata.title).toEqual({
+      absolute: 'Poiema Ministries | EM of Bayside Presbyterian Church',
+    });
+  });
+
   beforeEach(() => {
     jest.clearAllMocks();
     mockClient.withConfig.mockReturnValue(mockClient);

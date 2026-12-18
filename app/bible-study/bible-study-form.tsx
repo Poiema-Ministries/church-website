@@ -104,7 +104,7 @@ export default function BibleStudyForm() {
       headerConfig={{
         title: 'Bible Study',
         description:
-          'Our Bible study is hybrid. Join us in person at 45-60 211th St, Bayside, NY 11361, or online. Leave your name and email, and tell us how you plan to attend. We will email the study details to everyone who signs up, and you can opt out of those emails at any time.',
+          'Our Bible study meets on Wednesdays at 7:45 PM and is hybrid. Join us in person at 45-60 211th St, Bayside, NY 11361, or online. Leave your name and email, and tell us how you plan to attend. We will email the study details to everyone who signs up, and you can opt out of those emails at any time.',
       }}
       onFormSubmit={(event?: FormEvent<HTMLFormElement>) => {
         void handleSubmit(onFormSubmit)(event);

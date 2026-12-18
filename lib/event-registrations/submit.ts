@@ -27,7 +27,7 @@ const EVENT_QUERY = `*[_type == "upcomingEvent" && _id == $eventId][0] {
 
 interface EventFieldDefinition {
   label: string;
-  inputType: 'text' | 'phone' | 'textarea' | 'dropdown' | 'checkbox';
+  inputType: 'text' | 'email' | 'phone' | 'textarea' | 'dropdown' | 'checkbox';
   dropdownOptions?: string[];
   checkboxOptions?: string[];
 }
@@ -113,6 +113,13 @@ export async function handleUpcomingEventRegistration(
 
       if (!definition) {
         return failure(400, 'Invalid submission');
+      }
+
+      if (definition.inputType === 'email') {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(stringValue.trim())) {
+          return failure(400, 'Invalid submission');
+        }
+        continue;
       }
 
       if (definition.inputType === 'dropdown') {

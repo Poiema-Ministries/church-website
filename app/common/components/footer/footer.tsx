@@ -178,6 +178,12 @@ export default function Footer({
             />
           </Link>
         </div>
+        <div className='flex justify-center md:justify-start'>
+          <span className='text-xs sm:text-sm text-primary-black/70 text-center md:text-left'>
+            © {new Date().getFullYear()} Poiema Ministries. All rights
+            reserved.
+          </span>
+        </div>
       </div>
     </footer>
   );

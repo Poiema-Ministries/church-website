@@ -178,4 +178,44 @@ describe('upcoming event registration', () => {
     expect(mockCreate).not.toHaveBeenCalled();
     expect(mockSend).not.toHaveBeenCalled();
   });
+
+  it('stores a valid email answer', async () => {
+    mockFetch.mockResolvedValue({
+      ...event,
+      fields: [
+        { label: 'Name', inputType: 'text' },
+        { label: 'Email', inputType: 'email' },
+      ],
+    });
+
+    const response = await handleUpcomingEventRegistration(
+      registrationRequest({ Name: 'Ada', Email: 'ada@example.com' }),
+    );
+
+    expect(response.status).toBe(200);
+    expect(mockCreate.mock.calls[0][0]).toMatchObject({
+      answers: [
+        expect.objectContaining({ label: 'Name', value: 'Ada' }),
+        expect.objectContaining({ label: 'Email', value: 'ada@example.com' }),
+      ],
+    });
+  });
+
+  it('rejects an invalid email answer', async () => {
+    mockFetch.mockResolvedValue({
+      ...event,
+      fields: [
+        { label: 'Name', inputType: 'text' },
+        { label: 'Email', inputType: 'email' },
+      ],
+    });
+
+    const response = await handleUpcomingEventRegistration(
+      registrationRequest({ Name: 'Ada', Email: 'not-an-email' }),
+    );
+
+    expect(response.status).toBe(400);
+    expect(mockCreate).not.toHaveBeenCalled();
+    expect(mockSend).not.toHaveBeenCalled();
+  });
 });
