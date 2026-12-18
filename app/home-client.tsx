@@ -111,6 +111,19 @@ export default function HomeClient({
         </div>
       </div>
 
+      {/* Welcome Section */}
+      <div className='flex flex-col items-center w-full bg-background px-6 py-10 sm:py-14'>
+        <h2 className='text-2xl sm:text-3xl md:text-4xl font-bold text-primary-black text-center mb-4'>
+          Welcome to Poiema Ministries
+        </h2>
+        <p className='text-base sm:text-lg text-primary-black leading-relaxed text-center max-w-2xl'>
+          We&apos;re all about loving God wholeheartedly and serving everyone
+          as Jesus came to serve us. We trust Jesus without compromise and
+          strive to continually awaken and equip disciples of Christ wherever
+          we go.
+        </p>
+      </div>
+
         {/* Images Section - Infinite sliding carousel */}
         <div className='w-full overflow-hidden pb-8 sm:pb-12 md:pb-16'>
           <div className='relative w-full overflow-hidden'>
