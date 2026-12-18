@@ -53,7 +53,7 @@ export default async function Bulletins() {
           Bulletins
         </h1>
       </div>
-      <div className='flex flex-col items-center justify-center gap-4 px-4'>
+      <div className='flex flex-col items-center justify-center gap-6 sm:gap-7 px-4'>
         {renderBulletins()}
       </div>
       <div className='flex flex-col items-center md:items-start w-full max-w-xl mx-auto md:mx-0'>
@@ -61,7 +61,7 @@ export default async function Bulletins() {
           Announcements
         </h1>
       </div>
-      <div className='flex flex-col items-center justify-center gap-4 px-4'>
+      <div className='flex flex-col items-center justify-center gap-6 sm:gap-7 px-4 pb-10'>
         {renderAnnouncements()}
       </div>
     </div>

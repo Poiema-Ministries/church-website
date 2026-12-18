@@ -24,10 +24,10 @@ export default function AnnouncementItem({
 
   return (
     <div className='flex flex-col items-center justify-center w-full max-w-2xl'>
-      <span className='font-semibold text-center'>
+      <span className='font-semibold text-center text-lg sm:text-xl leading-snug'>
         {displayNumber}. {announcement.title}
       </span>
-      <span className='font-medium whitespace-pre-line text-center mt-1'>
+      <span className='font-medium whitespace-pre-line text-center text-base sm:text-lg leading-relaxed mt-1'>
         <LinkedText text={announcement.description} />
       </span>
       {hasImage && imageUrl && (

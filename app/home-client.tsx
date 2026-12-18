@@ -77,6 +77,36 @@ export default function HomeClient({
                   </p>
                 </div>
               </div>
+
+              {/* Service times, address, and next step - visible in the
+                  first screen so visitors do not have to hunt for them */}
+              <div className='mt-8 flex flex-col items-center md:items-start gap-2 text-center md:text-left'>
+                <p className='text-xl sm:text-2xl md:text-3xl font-bold leading-tight'>
+                  Sundays 9:30 AM &amp; 11:30 AM
+                </p>
+                <a
+                  href='https://www.google.com/maps/search/?api=1&query=45-60+211th+Street+Bayside+NY+11361'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='text-base sm:text-lg md:text-xl underline underline-offset-4'
+                >
+                  45-60 211th Street, Bayside, NY 11361
+                </a>
+                <div className='mt-3 flex flex-wrap justify-center md:justify-start gap-3'>
+                  <Link
+                    href='/services'
+                    className='inline-block px-6 py-3 min-h-[44px] bg-white text-primary-black font-semibold rounded-md text-base sm:text-lg'
+                  >
+                    Plan Your Visit
+                  </Link>
+                  <Link
+                    href='/bulletins'
+                    className='inline-block px-6 py-3 min-h-[44px] border border-white text-white font-semibold rounded-md text-base sm:text-lg'
+                  >
+                    This Sunday&apos;s Bulletin
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>

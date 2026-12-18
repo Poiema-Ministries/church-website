@@ -13,6 +13,23 @@ describe('HomeClient', () => {
     );
   });
 
+  it('shows service times, address, and next steps in the hero', () => {
+    render(<HomeClient coreValues={[]} />);
+
+    expect(screen.getByText('Sundays 9:30 AM & 11:30 AM')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', {
+        name: '45-60 211th Street, Bayside, NY 11361',
+      }),
+    ).toHaveAttribute('href', expect.stringContaining('google.com/maps'));
+    expect(
+      screen.getByRole('link', { name: 'Plan Your Visit' }),
+    ).toHaveAttribute('href', '/services');
+    expect(
+      screen.getByRole('link', { name: "This Sunday's Bulletin" }),
+    ).toHaveAttribute('href', '/bulletins');
+  });
+
   it('hides the duplicate gallery set from assistive technology', () => {
     const { container } = render(<HomeClient coreValues={[]} />);
 
