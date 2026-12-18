@@ -9,7 +9,7 @@ interface BulletinItemProps {
 export default function BulletinItem({ bulletin }: BulletinItemProps) {
   return (
     <div className='flex flex-col items-center justify-center'>
-      <span className='font-semibold'>{bulletin.title}</span>
+      <span className='font-semibold text-center'>{bulletin.title}</span>
       <span className='font-medium whitespace-pre-line text-center'>
         {bulletin.description}
       </span>
