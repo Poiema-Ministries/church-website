@@ -12,7 +12,12 @@ import { client } from '@/sanity/lib/client';
 
 import { saveEventRegistration } from './save';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResend(): Resend {
+  if (!process.env.RESEND_API_KEY) {
+    throw new Error('RESEND_API_KEY is not set');
+  }
+  return new Resend(process.env.RESEND_API_KEY);
+}
 
 const EVENT_QUERY = `*[_type == "upcomingEvent" && _id == $eventId][0] {
   title,
@@ -179,7 +184,7 @@ export async function handleUpcomingEventRegistration(
         fields: submittedFields,
       });
 
-      await resend.emails.send({
+      await getResend().emails.send({
         from: 'Poiema Ministries Website <onboarding@resend.dev>',
         to: 'info@poiemaministries.org',
         subject: `Event Registration: ${titleForRecord}`,

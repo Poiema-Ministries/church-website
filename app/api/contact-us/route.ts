@@ -10,7 +10,12 @@ import {
   isSuspiciousMessage,
 } from '@/lib/spam-validation';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResend(): Resend {
+  if (!process.env.RESEND_API_KEY) {
+    throw new Error('RESEND_API_KEY is not set');
+  }
+  return new Resend(process.env.RESEND_API_KEY);
+}
 
 export async function POST(req: Request) {
   try {
@@ -54,7 +59,7 @@ export async function POST(req: Request) {
       message,
     });
 
-    await resend.emails.send({
+    await getResend().emails.send({
       from: 'Poiema Ministries Website <onboarding@resend.dev>',
       to: 'info@poiemaministries.org',
       subject: `Contact Us Submission: ${firstName} ${lastName}`,

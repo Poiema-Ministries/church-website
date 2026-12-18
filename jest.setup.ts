@@ -56,6 +56,7 @@ jest.mock('next/navigation', () => ({
 
 // Mock environment variables
 process.env.NEXT_PUBLIC_SITE_URL = 'http://localhost:3000';
+process.env.RESEND_API_KEY = 're_test_key';
 
 // Polyfill for window.matchMedia (used in Pastor page)
 Object.defineProperty(window, 'matchMedia', {
