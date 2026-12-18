@@ -63,7 +63,7 @@ describe('Past Events Page', () => {
     const component = await PastEvents();
     render(component);
 
-    expect(screen.getByText('2025 July Bbq')).toBeInTheDocument();
+    expect(screen.getByText('2025 July BBQ')).toBeInTheDocument();
     expect(screen.getByText('2024 Winter Retreat')).toBeInTheDocument();
   });
 

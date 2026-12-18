@@ -41,6 +41,10 @@ function formatTitle(title: string): string {
   return withoutExtension
     .split('_')
     .map((word) => {
+      // Keep acronyms fully uppercase (e.g., "bbq" -> "BBQ")
+      if (word.toLowerCase() === 'bbq') {
+        return 'BBQ';
+      }
       // Capitalize first letter of each word
       return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
     })

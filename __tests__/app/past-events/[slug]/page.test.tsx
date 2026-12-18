@@ -55,7 +55,7 @@ describe('Event Page (Dynamic)', () => {
 
     render(component);
 
-    expect(screen.getByText('2025 July Bbq')).toBeInTheDocument();
+    expect(screen.getByText('2025 July BBQ')).toBeInTheDocument();
     expect(screen.getByTestId('event-gallery')).toBeInTheDocument();
   });
 
