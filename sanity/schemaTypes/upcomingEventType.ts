@@ -103,6 +103,7 @@ export const upcomingEventType = defineType({
               options: {
                 list: [
                   { title: 'Text', value: 'text' },
+                  { title: 'Email', value: 'email' },
                   { title: 'Phone Number', value: 'phone' },
                   { title: 'Textarea', value: 'textarea' },
                   { title: 'Dropdown (Single Choice)', value: 'dropdown' },

@@ -60,7 +60,7 @@ export interface TeamMember {
 export interface EventFormField {
   _key: string;
   label: string;
-  inputType: 'text' | 'phone' | 'textarea' | 'dropdown' | 'checkbox';
+  inputType: 'text' | 'email' | 'phone' | 'textarea' | 'dropdown' | 'checkbox';
   dropdownOptions?: string[];
   checkboxOptions?: string[];
 }

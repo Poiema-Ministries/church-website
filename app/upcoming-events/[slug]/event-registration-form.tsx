@@ -213,6 +213,31 @@ export default function EventRegistrationForm({
             );
           }
 
+          if (field.inputType === 'email') {
+            return (
+              <div
+                key={field._key}
+                className='flex flex-col sm:flex-row gap-4 sm:gap-2'
+              >
+                <div className='flex-1'>
+                  <Input
+                    label={field.label}
+                    type='email'
+                    placeholder='you@example.com'
+                    error={errorMessage}
+                    {...register(fieldName, {
+                      required: `${field.label} is required`,
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: 'Please enter a valid email address',
+                      },
+                    })}
+                  />
+                </div>
+              </div>
+            );
+          }
+
           if (field.inputType === 'phone') {
             return (
               <div
