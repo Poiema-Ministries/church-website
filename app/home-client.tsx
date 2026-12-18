@@ -95,7 +95,7 @@ export default function HomeClient({
                 </a>
                 <div className='mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto'>
                   <Link
-                    href='/services'
+                    href='/plan-your-visit'
                     className='block text-center px-6 py-3 min-h-[44px] bg-white text-primary-black font-semibold rounded-md text-base sm:text-lg'
                   >
                     Plan Your Visit
@@ -234,14 +234,15 @@ export default function HomeClient({
               Visit Us
             </h2>
             <p className='text-sm sm:text-base md:text-lg text-primary-black leading-tight mb-4 sm:mb-6 max-w-xs sm:max-w-sm font-semibold'>
-              Come join us every Sunday either during our 9:30AM or 11:30AM
-              Service
+              Sundays 9:30 AM &amp; 11:30 AM
+              <br />
+              45-60 211th Street, Bayside, NY 11361
             </p>
             <Link
-              href='/services'
-              className='inline-block px-6 sm:px-8 py-1.5 border border-primary-black rounded-md text-sm sm:text-base md:text-lg text-primary-black'
+              href='/plan-your-visit'
+              className='inline-block px-6 sm:px-8 py-3 min-h-[44px] border border-primary-black rounded-md text-sm sm:text-base md:text-lg text-primary-black font-semibold'
             >
-              Learn More
+              Plan Your Visit
             </Link>
           </div>
         </div>

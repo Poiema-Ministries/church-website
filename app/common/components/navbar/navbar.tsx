@@ -43,6 +43,11 @@ function getNavItems(showRetreat: boolean, showBibleStudy: boolean): NavItem[] {
       hasDropdown: false,
     },
     {
+      name: 'Visit',
+      href: '/plan-your-visit',
+      hasDropdown: false,
+    },
+    {
       name: 'About Us',
       hasDropdown: true,
       links: [
