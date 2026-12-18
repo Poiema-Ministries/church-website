@@ -50,7 +50,7 @@ export default function HomeClient({
         />
 
         {/* Black Overlay */}
-        <div className='absolute inset-0 bg-black/40 z-0'></div>
+        <div className='absolute inset-0 bg-gradient-to-b from-black/50 via-black/60 to-black/70 z-0'></div>
 
         {/* Content - positioned on the top left, centered on mobile */}
         <div className='relative z-20 w-full h-full flex items-start justify-center md:justify-start pt-10 sm:pt-16 md:pt-20 lg:pt-10'>
@@ -75,6 +75,37 @@ export default function HomeClient({
                   <p className='md:ml-4 leading-normal'>
                     A. of the works of God as a creator
                   </p>
+                </div>
+              </div>
+
+              {/* Service times, address, and next step - visible in the
+                  first screen so visitors do not have to hunt for them */}
+              <div className='mt-6 flex flex-col items-center md:items-start gap-3 text-center md:text-left w-full max-w-sm md:max-w-none [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]'>
+                <p className='text-2xl sm:text-3xl md:text-4xl font-bold leading-tight'>
+                  Sundays
+                  <br className='sm:hidden' /> 9:30 AM &amp; 11:30 AM
+                </p>
+                <a
+                  href='https://www.google.com/maps/search/?api=1&query=45-60+211th+Street+Bayside+NY+11361'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='text-base sm:text-lg md:text-xl underline underline-offset-4'
+                >
+                  45-60 211th Street, Bayside, NY 11361
+                </a>
+                <div className='mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto'>
+                  <Link
+                    href='/plan-your-visit'
+                    className='block text-center px-6 py-3 min-h-[44px] bg-white text-primary-black font-semibold rounded-md text-base sm:text-lg'
+                  >
+                    Plan Your Visit
+                  </Link>
+                  <Link
+                    href='/bulletins'
+                    className='block text-center px-6 py-3 min-h-[44px] border border-white text-white font-semibold rounded-md text-base sm:text-lg'
+                  >
+                    This Sunday&apos;s Bulletin
+                  </Link>
                 </div>
               </div>
             </div>
