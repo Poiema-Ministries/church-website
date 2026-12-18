@@ -14,21 +14,21 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Meet Our Teams',
   description:
-    'Meet the dedicated team members serving at Poiema Ministries. Our teams include Worship, Welcoming, Media, Outreach, Volleyball, and more, all working together to serve our community.',
+    'Meet the dedicated team members serving at Poiema Ministries. Our teams include Praise, Welcoming, Media, Outreach, Volleyball, and more, all working together to serve our community.',
   openGraph: {
     title: 'Meet Our Teams | Poiema Ministries',
     description:
-      'Meet the dedicated team members serving at Poiema Ministries. Our teams include Worship, Welcoming, Media, Outreach, Volleyball, and more, all working together to serve our community.',
+      'Meet the dedicated team members serving at Poiema Ministries. Our teams include Praise, Welcoming, Media, Outreach, Volleyball, and more, all working together to serve our community.',
   },
 };
 
 // Team definitions with display names, query values, and descriptions
 const TEAMS = [
   {
-    displayName: 'Worship Team',
+    displayName: 'Praise Team',
     queryValue: 'Worship',
     description:
-      'The Worship Team leads our congregation in musical praise, using their God-given talents to honor and glorify our Lord. Through heartfelt worship, they create a sacred atmosphere that draws hearts closer to Christ.',
+      'The Praise Team leads our congregation in musical praise, using their God-given talents to honor and glorify our Lord. Through heartfelt worship, they create a sacred atmosphere that draws hearts closer to Christ.',
   },
   {
     displayName: 'Welcoming Team',
@@ -49,10 +49,10 @@ const TEAMS = [
       "Community Group Leaders facilitate discipleship and spiritual growth by organizing small group discussions that deepen understanding of God's Word. They cultivate meaningful relationships and create spaces for prayer, accountability, and Christian fellowship, with groups organized annually to support our members' faith journeys.",
   },
   {
-    displayName: 'Media/Backstage Team',
+    displayName: 'Media Team',
     queryValue: 'Media',
     description:
-      'The Media/Backstage Team ensures excellence in our worship services by managing all technical aspects, including audio, livestream, ProPresenter, photography, and videography. Through their dedicated service behind the scenes, they help remove distractions so our congregation can fully focus on worshiping and connecting with God.',
+      'The Media Team ensures excellence in our worship services by managing all technical aspects, including audio, livestream, ProPresenter, photography, and videography. Through their dedicated service behind the scenes, they help remove distractions so our congregation can fully focus on worshiping and connecting with God.',
   },
   {
     displayName: 'Maintenance Team',

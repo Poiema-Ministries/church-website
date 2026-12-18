@@ -81,7 +81,7 @@ describe('Teams Page', () => {
     const component = await Teams();
     render(component);
 
-    expect(screen.getByText('Worship Team')).toBeInTheDocument();
+    expect(screen.getByText('Praise Team')).toBeInTheDocument();
     expect(screen.getByText('Welcoming Team')).toBeInTheDocument();
   });
 
@@ -101,7 +101,7 @@ describe('Teams Page', () => {
 
     expect(
       screen.getByText(
-        /The Worship Team leads our congregation in musical praise/,
+        /The Praise Team leads our congregation in musical praise/,
       ),
     ).toBeInTheDocument();
   });
