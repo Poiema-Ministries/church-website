@@ -85,10 +85,6 @@ function getFooterLinks(
           title: 'Bulletins',
           href: '/bulletins',
         },
-        {
-          title: 'Services',
-          href: '/services',
-        },
       ],
     },
     {
@@ -177,6 +173,17 @@ export default function Footer({
               className='w-9 h-9 sm:w-12 sm:h-12'
             />
           </Link>
+        </div>
+        <div className='flex justify-center md:justify-start'>
+          <span className='font-bold text-xs sm:text-sm md:text-base text-center md:text-left'>
+            Address: 45-60 211th St Bayside, NY 11361
+          </span>
+        </div>
+        <div className='flex justify-center md:justify-start'>
+          <span className='text-xs sm:text-sm text-primary-black/70 text-center md:text-left'>
+            © {new Date().getFullYear()} Poiema Ministries. All rights
+            reserved.
+          </span>
         </div>
       </div>
     </footer>

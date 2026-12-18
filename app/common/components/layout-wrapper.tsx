@@ -4,7 +4,6 @@
 
 import { usePathname } from 'next/navigation';
 import Navbar from './navbar/navbar';
-import Footer from './footer/footer';
 
 export default function LayoutWrapper({
   children,
@@ -24,9 +23,6 @@ export default function LayoutWrapper({
         <Navbar showRetreat={showRetreat} showBibleStudy={showBibleStudy} />
       )}
       {children}
-      {!isStudio && (
-        <Footer showRetreat={showRetreat} showBibleStudy={showBibleStudy} />
-      )}
     </>
   );
 }
