@@ -94,6 +94,11 @@ export default function ContactUsForm() {
       }}
       onFormSubmit={handleSubmit(onFormSubmit)}
     >
+      <div className='flex flex-col items-center text-center gap-1 mt-4 text-sm sm:text-base text-primary-black'>
+        <p className='font-semibold'>45-60 211th St, Bayside, NY 11361</p>
+        <p>Sunday Services: 9:30AM and 11:30AM</p>
+      </div>
+
       {/* Honeypot - hidden from users, bots fill it */}
       <div
         className='absolute -left-[9999px] w-px h-px overflow-hidden'

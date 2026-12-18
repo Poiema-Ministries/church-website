@@ -13,7 +13,9 @@ export const revalidate = 0;
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Home',
+  title: {
+    absolute: 'Poiema Ministries | EM of Bayside Presbyterian Church',
+  },
   description:
     'Poiema Ministries is the English Ministry of the Korean Presbyterian Church of Bayside. We love sharing the gospel and love of Jesus Christ to all whether our local neighbors or brothers and sisters all around the world!',
   openGraph: {
