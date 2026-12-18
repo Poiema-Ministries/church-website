@@ -27,4 +27,16 @@ describe('EventRegistrationForm', () => {
 
     expect(screen.getByLabelText('Email')).toHaveAttribute('type', 'email');
   });
+
+  it('preserves line breaks in the event description', () => {
+    render(
+      <EventRegistrationForm
+        event={{ ...event, description: 'Theme: Break Through\nFee: $190' }}
+      />
+    );
+
+    expect(screen.getByText(/Theme: Break Through/)).toHaveClass(
+      'whitespace-pre-line'
+    );
+  });
 });
