@@ -6,6 +6,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
+const GALLERY_IMAGES: string[] = [
+  '/imgs/gallery-1.webp',
+  '/imgs/gallery-2.webp',
+  '/imgs/gallery-3.webp',
+  '/imgs/gallery-4.webp',
+  '/imgs/gallery-5.webp',
+];
+
 const DEFAULT_HERO_IMAGE = '/imgs/home-banner.jpg';
 
 interface HomeClientProps {
@@ -103,6 +111,53 @@ export default function HomeClient({
         </div>
       </div>
 
+        {/* Images Section - Infinite sliding carousel */}
+        <div className='w-full overflow-hidden pb-8 sm:pb-12 md:pb-16'>
+          <div className='relative w-full overflow-hidden'>
+            {/* Container for infinite sliding animation */}
+            <div className='flex animate-infinite-slide gap-4 sm:gap-6 md:gap-8'>
+              {/* First set of images */}
+              {GALLERY_IMAGES.map((imageSrc, idx) => (
+                <div
+                  key={`gallery-1-${idx}`}
+                  className='relative flex-shrink-0 w-[calc(100vw-2rem)] sm:w-[calc((100vw-6rem)/3)] md:w-[calc((100vw-8rem)/3)] lg:w-[calc((100vw-12rem)/3)]'
+                >
+                  <div className='relative w-full h-64 sm:h-auto sm:aspect-square md:h-96 overflow-hidden'>
+                    <Image
+                      src={imageSrc}
+                      alt={`Poiema Ministries Gallery ${idx + 1}`}
+                      fill
+                      className='object-cover'
+                      loading='lazy'
+                      quality={90}
+                      sizes='(max-width: 639px) 100vw, (max-width: 1920px) 576px, 33vw'
+                    />
+                  </div>
+                </div>
+              ))}
+              {/* Duplicate set for seamless loop */}
+              {GALLERY_IMAGES.map((imageSrc, idx) => (
+                <div
+                  key={`gallery-2-${idx}`}
+                  aria-hidden='true'
+                  className='relative flex-shrink-0 w-[calc(100vw-2rem)] sm:w-[calc((100vw-6rem)/3)] md:w-[calc((100vw-8rem)/3)] lg:w-[calc((100vw-12rem)/3)]'
+                >
+                  <div className='relative w-full h-64 sm:h-auto sm:aspect-square md:h-96 overflow-hidden'>
+                    <Image
+                      src={imageSrc}
+                      alt=''
+                      fill
+                      className='object-cover'
+                      loading='lazy'
+                      quality={90}
+                      sizes='(max-width: 639px) 100vw, (max-width: 1920px) 576px, 33vw'
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
     </div>
   );
 }
