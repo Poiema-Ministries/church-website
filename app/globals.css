@@ -16,7 +16,7 @@ body {
 
 @theme inline {
   --color-background: var(--background);
-  --primary-black: var(--primary-black);
+  --color-primary-black: var(--primary-black);
   --color-secondary: var(--secondary);
   --color-foreground: var(--foreground);
   --font-kaisei-decol: var(--font-kaisei-decol);
