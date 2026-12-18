@@ -69,7 +69,7 @@ export default function HomeClient({
                 <p className='font-semibold leading-normal'>
                   Greek word for workmanship or masterpiece
                 </p>
-                <div className='mt-1.5 space-y-0.5 leading-normal'>
+                <div className='mt-1.5 space-y-0.5 leading-normal hidden sm:block'>
                   <p className='leading-normal'>I. that which has been made</p>
                   <p className='leading-normal'>II. a work</p>
                   <p className='md:ml-4 leading-normal'>
@@ -80,9 +80,10 @@ export default function HomeClient({
 
               {/* Service times, address, and next step - visible in the
                   first screen so visitors do not have to hunt for them */}
-              <div className='mt-8 flex flex-col items-center md:items-start gap-2 text-center md:text-left'>
-                <p className='text-xl sm:text-2xl md:text-3xl font-bold leading-tight'>
-                  Sundays 9:30 AM &amp; 11:30 AM
+              <div className='mt-10 flex flex-col items-center md:items-start gap-3 text-center md:text-left w-full max-w-sm md:max-w-none'>
+                <p className='text-2xl sm:text-3xl md:text-4xl font-bold leading-tight'>
+                  Sundays
+                  <br className='sm:hidden' /> 9:30 AM &amp; 11:30 AM
                 </p>
                 <a
                   href='https://www.google.com/maps/search/?api=1&query=45-60+211th+Street+Bayside+NY+11361'
@@ -92,16 +93,16 @@ export default function HomeClient({
                 >
                   45-60 211th Street, Bayside, NY 11361
                 </a>
-                <div className='mt-3 flex flex-wrap justify-center md:justify-start gap-3'>
+                <div className='mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto'>
                   <Link
                     href='/services'
-                    className='inline-block px-6 py-3 min-h-[44px] bg-white text-primary-black font-semibold rounded-md text-base sm:text-lg'
+                    className='block text-center px-6 py-3 min-h-[44px] bg-white text-primary-black font-semibold rounded-md text-base sm:text-lg'
                   >
                     Plan Your Visit
                   </Link>
                   <Link
                     href='/bulletins'
-                    className='inline-block px-6 py-3 min-h-[44px] border border-white text-white font-semibold rounded-md text-base sm:text-lg'
+                    className='block text-center px-6 py-3 min-h-[44px] border border-white text-white font-semibold rounded-md text-base sm:text-lg'
                   >
                     This Sunday&apos;s Bulletin
                   </Link>
