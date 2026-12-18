@@ -85,10 +85,6 @@ function getFooterLinks(
           title: 'Bulletins',
           href: '/bulletins',
         },
-        {
-          title: 'Services',
-          href: '/services',
-        },
       ],
     },
     {

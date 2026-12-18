@@ -38,11 +38,6 @@ function getNavItems(showRetreat: boolean, showBibleStudy: boolean): NavItem[] {
 
   return [
     {
-      name: 'Home',
-      href: '/',
-      hasDropdown: false,
-    },
-    {
       name: 'Visit',
       href: '/plan-your-visit',
       hasDropdown: false,
@@ -64,7 +59,6 @@ function getNavItems(showRetreat: boolean, showBibleStudy: boolean): NavItem[] {
         { title: 'Sermons', href: '/sermons' },
         { title: 'Online Offering', href: '/offering' },
         { title: 'Bulletins', href: '/bulletins' },
-        { title: 'Services', href: '/services' },
       ],
     },
     {

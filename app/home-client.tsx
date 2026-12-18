@@ -225,28 +225,8 @@ export default function HomeClient({
         </div>
       </div>
 
-      {/* Visit Us Section */}
+      {/* Service Times Section */}
       <div className='flex flex-col w-full bg-background py-6 sm:py-8 md:py-10 lg:py-12'>
-        <div className='relative flex items-center justify-center px-8 sm:px-12 md:px-16 lg:px-20 min-h-[200px]'>
-          {/* Content Container with Borders */}
-          <div className='relative flex flex-col items-center text-center max-w-2xl border-l border-r border-primary-black px-8 sm:px-12 md:px-16 lg:px-20 py-4'>
-            <h2 className='text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary-black mb-4 sm:mb-6'>
-              Visit Us
-            </h2>
-            <p className='text-sm sm:text-base md:text-lg text-primary-black leading-tight mb-4 sm:mb-6 max-w-xs sm:max-w-sm font-semibold'>
-              Sundays 9:30 AM &amp; 11:30 AM
-              <br />
-              45-60 211th Street, Bayside, NY 11361
-            </p>
-            <Link
-              href='/plan-your-visit'
-              className='inline-block px-6 sm:px-8 py-3 min-h-[44px] border border-primary-black rounded-md text-sm sm:text-base md:text-lg text-primary-black font-semibold'
-            >
-              Plan Your Visit
-            </Link>
-          </div>
-        </div>
-
         {/* Service Times Section */}
         <div className='relative w-full bg-white mt-6 sm:mt-8 lg:mt-12'>
           <div className='flex flex-col md:flex-row lg:flex-row w-full'>
