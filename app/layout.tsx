@@ -46,6 +46,10 @@ export const metadata: Metadata = {
     'fellowship',
     'Bayside',
   ],
+  icons: {
+    icon: '/icon.svg',
+    apple: '/icon.svg',
+  },
   authors: [{ name: 'Poiema Ministries' }],
   creator: 'Poiema Ministries',
   publisher: 'Poiema Ministries',
