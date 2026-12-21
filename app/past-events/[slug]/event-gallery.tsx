@@ -5,7 +5,7 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import Image from 'next/image';
 import ImageLightbox from './image-lightbox';
-import { preloadViewer, type GalleryImage } from './gallery-image';
+import { gridUrl, preloadViewer, type GalleryImage } from './gallery-image';
 
 interface EventGalleryProps {
   slug: string;
@@ -240,13 +240,13 @@ export default function EventGallery({ slug }: EventGalleryProps) {
             onClick={() => openLightbox(index)}
           >
             <Image
-              src={image.secure_url}
+              src={gridUrl(image.secure_url)}
               alt={`Event image ${image.public_id}`}
               fill
               className='object-cover transition-transform duration-300 group-hover:scale-105'
-              sizes='(max-width: 640px) 50vw, 25vw'
+              // Cloudinary resizes this. The Next.js optimizer would download the full original.
+              unoptimized
               loading='lazy'
-              quality={75}
             />
           </div>
         ))}

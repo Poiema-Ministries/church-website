@@ -1,6 +1,8 @@
 // Copyright 2026 Poiema Ministries. All Rights Reserved.
 
 import {
+  coverUrl,
+  gridUrl,
   nextStripScrollLeft,
   shouldLoadMoreFromStrip,
   shouldPrefetchNextPage,
@@ -22,6 +24,15 @@ describe('cloudinary image urls', () => {
   it('builds a capped viewer url', () => {
     expect(viewerUrl(original)).toBe(
       'https://res.cloudinary.com/demo/image/upload/c_limit,w_1600,q_auto,f_auto/v123/events/photo.jpg',
+    );
+  });
+
+  it('builds resized grid and cover urls', () => {
+    expect(gridUrl(original)).toBe(
+      'https://res.cloudinary.com/demo/image/upload/c_fill,w_640,h_640,q_auto,f_auto/v123/events/photo.jpg',
+    );
+    expect(coverUrl(original)).toBe(
+      'https://res.cloudinary.com/demo/image/upload/c_fill,w_960,h_720,q_auto,f_auto/v123/events/photo.jpg',
     );
   });
 
