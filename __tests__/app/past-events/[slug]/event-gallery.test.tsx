@@ -42,6 +42,17 @@ describe('EventGallery', () => {
     } as unknown as typeof IntersectionObserver;
   });
 
+  it('requests resized grid photos, never the originals', async () => {
+    fetchMock.mockResolvedValue(page(['a'], null, 1));
+
+    render(<EventGallery slug='summer-bbq' />);
+
+    expect(await screen.findByAltText('Event image a')).toHaveAttribute(
+      'src',
+      'https://res.cloudinary.com/demo/image/upload/c_fill,w_640,h_640,q_auto,f_auto/v1/events/a.jpg',
+    );
+  });
+
   it('reuses loaded photos in the lightbox and does not repeat a page request', async () => {
     const user = userEvent.setup();
     let resolveNext: (value: unknown) => void = () => {};

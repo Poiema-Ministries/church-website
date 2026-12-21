@@ -2,12 +2,9 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   images: {
+    // Do not add res.cloudinary.com. The optimizer downloads full originals, which uses up Cloudinary bandwidth.
+    // Request a resized Cloudinary URL with `unoptimized` instead (see app/past-events/[slug]/gallery-image.ts).
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'res.cloudinary.com',
-        pathname: '/**',
-      },
       {
         protocol: 'https',
         hostname: 'cdn.sanity.io',

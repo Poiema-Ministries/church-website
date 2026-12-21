@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getAssetsFromCollection } from '@/lib/cloudinary';
+import { coverUrl } from './[slug]/gallery-image';
 
 // Disable caching for this page since new photo albums may be uploaded periodically
 export const revalidate = 0;
@@ -196,11 +197,12 @@ export default async function PastEvents() {
               >
                 <div className='relative w-full aspect-[4/3] overflow-hidden mb-3'>
                   <Image
-                    src={cover.secure_url}
+                    src={coverUrl(cover.secure_url)}
                     alt={cover.title || 'Past Event'}
                     fill
                     className='object-cover transition-transform duration-300 group-hover:scale-105'
-                    sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
+                    // Cloudinary resizes this. The Next.js optimizer would download the full original.
+                    unoptimized
                     loading='eager'
                   />
                 </div>

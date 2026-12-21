@@ -17,6 +17,12 @@ export const VIEWER_TRANSFORM = 'c_limit,w_1600,q_auto,f_auto';
 /** Filmstrip thumb. Small enough to scroll a page of them without pulling originals. */
 export const THUMB_TRANSFORM = 'c_fill,g_auto,w_192,h_144,q_auto,f_auto';
 
+/** Square album grid tile. Covers the largest rendered tile at 2x density. */
+export const GRID_TRANSFORM = 'c_fill,w_640,h_640,q_auto,f_auto';
+
+/** 4:3 event cover on the Past Events page. */
+export const COVER_TRANSFORM = 'c_fill,w_960,h_720,q_auto,f_auto';
+
 /**
  * Insert a Cloudinary transformation. URLs that are not Cloudinary uploads,
  * or that already include a transform, are returned unchanged.
@@ -36,6 +42,14 @@ export function withCloudinaryTransform(
 
 export function thumbnailUrl(url: string): string {
   return withCloudinaryTransform(url, THUMB_TRANSFORM);
+}
+
+export function gridUrl(url: string): string {
+  return withCloudinaryTransform(url, GRID_TRANSFORM);
+}
+
+export function coverUrl(url: string): string {
+  return withCloudinaryTransform(url, COVER_TRANSFORM);
 }
 
 export function viewerUrl(url: string): string {

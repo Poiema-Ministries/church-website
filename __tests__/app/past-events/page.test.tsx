@@ -76,6 +76,27 @@ describe('Past Events Page', () => {
     expect(screen.getByText('No past events found.')).toBeInTheDocument();
   });
 
+  it('should request resized covers, never the originals', async () => {
+    mockGetAssetsFromCollection.mockResolvedValue([
+      {
+        public_id: 'cover',
+        secure_url: 'https://res.cloudinary.com/demo/image/upload/v1/cover.jpg',
+        width: 5472,
+        height: 3648,
+        format: 'jpg',
+        resource_type: 'image',
+        context: { caption: '2025_july_bbq' },
+      },
+    ]);
+
+    render(await PastEvents());
+
+    expect(screen.getByAltText('2025 July Bbq')).toHaveAttribute(
+      'src',
+      'https://res.cloudinary.com/demo/image/upload/c_fill,w_960,h_720,q_auto,f_auto/v1/cover.jpg',
+    );
+  });
+
   it('should fetch covers from Cloudinary', async () => {
     mockGetAssetsFromCollection.mockResolvedValue([]);
 
