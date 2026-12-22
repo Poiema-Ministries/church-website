@@ -209,16 +209,12 @@ export default function Navbar({
           onClick={closeMobileMenu}
         >
           <Image
-            src='./logo.svg'
-            width={180}
-            height={140}
+            src={shouldShowWhiteLogo ? '/logo-gold.png' : '/logo-dark.png'}
+            width={85}
+            height={80}
             alt='Poiema Ministries'
             priority
             quality={90}
-            className={shouldShowWhiteLogo ? 'brightness-0 invert' : ''}
-            style={
-              shouldShowWhiteLogo ? { filter: 'brightness(0) invert(1)' } : {}
-            }
           />
         </Link>
         {/* Desktop navigation links */}

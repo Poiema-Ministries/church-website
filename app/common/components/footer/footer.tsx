@@ -139,12 +139,12 @@ export default function Footer({
     <footer className='flex flex-col md:flex-row items-center md:items-center justify-center p-6 sm:p-8 md:p-10'>
       <div className='flex mb-6 sm:mb-8 md:mb-0 md:mr-15'>
         <Image
-          src='./logo.svg'
-          width={180}
-          height={140}
+          src='/logo-dark.png'
+          width={200}
+          height={188}
           alt='Poiema Ministries'
           priority
-          className='w-32 sm:w-40 md:w-[180px] h-auto'
+          className='w-40 sm:w-48 md:w-[200px] h-auto'
         />
       </div>
       <div className='flex flex-col items-center md:items-start md:ml-5 gap-3 sm:gap-4 w-full md:w-auto'>

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/logo.svg" alt="Poiema Ministries Logo" width="200" />
+  <img src="./public/logo-dark.png" alt="Poiema Ministries Logo" width="180" />
   
   # Poiema Ministries Website
   

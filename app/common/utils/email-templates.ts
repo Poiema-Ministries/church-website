@@ -6,13 +6,13 @@
 
 // Constants
 const LOGO_URL =
-  'https://res.cloudinary.com/dsq4ghebf/image/upload/v1763399191/logo_k9pyno.png';
+  'https://poiemaministries.org/logo-dark.png';
 
 const EMAIL_STYLES = {
   body: 'margin:0; padding:0; background:#f9f4ee; font-family: Georgia, serif; color:#3a2f2a;',
   container: 'max-width:650px; margin:0 auto; padding:40px 24px;',
   logo: 'text-align:center; margin-bottom:32px;',
-  logoImg: 'width:160px; opacity:0.95;',
+  logoImg: 'width:180px; opacity:0.95;',
   title:
     'font-size:32px; font-weight:600; text-align:center; margin-bottom:24px; color:#3b2f2a;',
   divider: 'border:none; border-top:1px solid #e4d8c9; margin:24px 0;',
