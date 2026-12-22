@@ -47,8 +47,8 @@ export const metadata: Metadata = {
     'Bayside',
   ],
   icons: {
-    icon: '/icon.svg',
-    apple: '/icon.svg',
+    icon: '/logo-dark.png',
+    apple: '/logo-dark.png',
   },
   authors: [{ name: 'Poiema Ministries' }],
   creator: 'Poiema Ministries',
