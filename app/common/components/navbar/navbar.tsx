@@ -210,8 +210,8 @@ export default function Navbar({
         >
           <Image
             src={shouldShowWhiteLogo ? '/logo-gold.png' : '/logo-dark.png'}
-            width={240}
-            height={226}
+            width={85}
+            height={80}
             alt='Poiema Ministries'
             priority
             quality={90}
