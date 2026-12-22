@@ -209,7 +209,7 @@ export default function Navbar({
           onClick={closeMobileMenu}
         >
           <Image
-            src={shouldShowWhiteLogo ? '/logo-gold.svg' : '/logo-dark.svg'}
+            src={shouldShowWhiteLogo ? '/logo-gold.png' : '/logo-dark.png'}
             width={240}
             height={89}
             alt='Poiema Ministries'
